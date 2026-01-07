@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import {useDispatch} from "react-redux"
@@ -11,6 +11,18 @@ const Login = () => {
 
   const dispatch=useDispatch()
   const navigate=useNavigate()
+
+  // Force light theme on login page
+  useEffect(() => {
+    document.body.classList.remove('dark')
+    return () => {
+      // Restore theme when leaving page (optional)
+      const savedTheme = localStorage.getItem('voting-app-theme')
+      if(savedTheme === 'dark') {
+        document.body.classList.add('dark')
+      }
+    }
+  }, [])
 //function to change our controlled inputs
   const changeInputHandler = (e) =>{
     setUserData(prevState =>{

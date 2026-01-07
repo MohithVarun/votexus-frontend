@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
@@ -6,6 +6,18 @@ const Register = () => {
   const [userData,setUserData]=useState({fullName: "",email: "",password: "",password2: ""})
   const [error,setError]=useState("")
   const navigate=useNavigate()
+
+  // Force light theme on register page
+  useEffect(() => {
+    document.body.classList.remove('dark')
+    return () => {
+      // Restore theme when leaving page (optional)
+      const savedTheme = localStorage.getItem('voting-app-theme')
+      if(savedTheme === 'dark') {
+        document.body.classList.add('dark')
+      }
+    }
+  }, [])
 
 //function to change our controlled inputs
   const changeInputHandler = (e) =>{
@@ -25,7 +37,7 @@ const Register = () => {
     }
     
     // Client-side validation for password strength
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).*$/
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\]{};':"\\|,.<>?]).*$/
     if(!passwordRegex.test(userData.password)){
       setError('Password must contain at least one uppercase letter, one lowercase letter, and one special character.')
       return
